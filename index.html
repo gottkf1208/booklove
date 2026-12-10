@@ -127,6 +127,7 @@ th{background:var(--soft);font-size:13px;color:var(--sub);font-weight:700}
 .tc{display:grid;grid-template-columns:6.4em minmax(0,max-content) minmax(14px,1fr) 2.2em auto;column-gap:8px}
 .ts .tg,.nt .tb{justify-self:start}
 .pg{text-align:right}
+.own{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 5px;line-height:1.5;text-decoration:none;vertical-align:1px;white-space:nowrap}
 .tsn{font-weight:800;min-width:2.3em;font-variant-numeric:tabular-nums}
 .tg{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:5px;padding:0 6px;white-space:nowrap;color:var(--sub);align-self:center}
 .tb{font-size:11.5px;font-weight:800;border:1px solid var(--ink);border-radius:5px;padding:0 6px;white-space:nowrap;align-self:center}
@@ -251,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- TOC -->
 <section class="view" id="v-toc"><div class="band toc-band"><div class="wrap">
   <div class="toc-top">
-    <div><h2>차례</h2><p class="lead" style="margin-top:8px">1권과 같은 짜임으로 본문 <b id="cnt"></b>섹션, 약 <b id="pgs"></b>쪽입니다. 쪽수는 섹션 10쪽, 비법노트 4쪽 기준 예상치예요.</p></div>
+    <div><h2>차례</h2><p class="lead" style="margin-top:8px">1권과 같은 짜임으로 본문 <b id="cnt"></b>섹션, 약 <b id="pgs"></b>쪽입니다. 쪽수는 섹션 10쪽, 비법노트 4쪽 기준 예상치예요. <b>저자 웹앱</b> 표시는 그 수업을 위해 저자가 직접 만든 웹앱으로, 책에서는 PLUS 자료실 QR로 들어갑니다.</p></div>
     <div class="toc-act"><button class="btn k" id="edit" type="button" aria-pressed="false">편집하기</button><button class="btn" id="copy" type="button">텍스트 복사</button><button class="btn" id="reset" type="button">처음 안으로</button></div>
   </div>
   <p class="edit-tip" id="tip">편집 중이에요. 제목과 태그를 눌러 바로 고치고, 오른쪽 버튼으로 순서를 바꾸거나 빼요. 고친 내용은 이 브라우저에 저장됩니다.</p>
@@ -297,9 +298,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <p class="lead">학기 중 실제 수업 장면과 학생 결과물을 담아야 하는 파트를 3~5월에 배치했습니다. 출판사 일정에 맞춰 조정합니다.</p>
   <div class="tline">
     <div><time>2026.12</time><b>기획 확정</b><p>목차 확정, 샘플 원고 1편(AI이솦 섹션) 전달</p></div>
-    <div><time>2027.1~2</time><b>1부 집필</b><p>겨울방학 동안 AI이솦·교과 수업·결과물 섹션. 2기 연수(1월 4일)에서 독자 반응 확인</p></div>
-    <div><time>2027.3</time><b>2부 브루 영상 파트</b><p>새 학기 첫 수업 녹화와 학생 영상 프로젝트로 캡처 확보</p></div>
-    <div><time>2027.4~5</time><b>3·4부</b><p>평가·생활기록부, 학급 운영·행정 업무, 연구대회 보고서</p></div>
+    <div><time>2027.1~2</time><b>1·2부 집필</b><p>겨울방학 동안 사회정서·AI이솦·교과 프로젝트 섹션. 2기 연수(1월 4일)에서 독자 반응 확인</p></div>
+    <div><time>2027.3</time><b>3부 브루 영상 파트</b><p>새 학기 첫 수업 녹화와 학생 영상 프로젝트로 캡처 확보</p></div>
+    <div><time>2027.4~5</time><b>4부</b><p>평가·생활기록부, 학교 업무, 연구대회 보고서</p></div>
     <div><time>2027.6</time><b>탈고와 미리 읽기</b><p>초등 현장 교사 미리 읽기 리뷰단 피드백 반영</p></div>
   </div>
 </div></div></section>
@@ -315,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <tbody>
       <tr><td>AI가 처음인 초등 담임</td><td>뭘 써야 할지, 아이들이 써도 되는지 모름</td><td>시기·학년군 태그로 고르는 섹션, 연령·계정 체크</td></tr>
       <tr><td>연구대회·디지털 선도 교사</td><td>실천은 했는데 보고서로 묶기 어려움</td><td>4부 연구대회 보고서 장, 증거 남기기 섹션</td></tr>
-      <tr><td>신규·저경력 교사, 교대생</td><td>학급 운영과 생활기록부가 막막함</td><td>4부 학급 운영, 3부 생활기록부 근거 쓰기</td></tr>
+      <tr><td>신규·저경력 교사, 교대생</td><td>학급 운영과 생활기록부가 막막함</td><td>1부 관계 루틴, 4부 생활기록부 근거 쓰기</td></tr>
       <tr><td>연수 기획자(교육청·연수원·학교)</td><td>바로 쓸 연수 교재가 필요함</td><td>섹션 단위로 끊어 쓰는 실습 구조, 템플릿 링크</td></tr>
     </tbody>
   </table></div>
@@ -355,15 +356,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <tr><td><b>단계마다 '먼저 정할 것'과 '남길 것'</b><br>11단계 워크플로우의 기본 문법</td><td>섹션 양식에 '먼저 정할 것 · 남길 것' 칸을 새로 둡니다. 따라 하고 나면 수업과 기록이 함께 남습니다.</td></tr>
       <tr><td><b>눈으로 익히고 손으로 정리, AI는 그다음</b><br>AI가 알려 준 논문과 책은 없는 것일 수 있다</td><td>STEP 순서를 '직접 해 보기 → AI로 넓히기 → 교사가 확인하기'로 고정합니다.</td></tr>
       <tr><td><b>아까운 결과물은 활동이 아니라 구조 때문</b><br>흑백으로도 구분되나, 같은 틀에 담았나, 이론이 녹아 있나, 모듈이 있나</td><td>학생 결과물 페이지를 한 틀로 통일하고, 만능 활동지 틀로 프로젝트와 차시를 한눈에 보이게 합니다.</td></tr>
-      <tr><td><b>평가는 3월에 설계한다</b><br>역량 → 검사 도구 → 문항 → 검증. 근거 없는 설문지 금지, 기록은 활동한 그날</td><td>3부 평가 장을 여는 글로 넣고, 평가 섹션마다 '사전에 정할 문항'을 먼저 보여 줍니다.</td></tr>
-      <tr><td><b>수업 영상은 화면보다 소리</b><br>가로·삼각대·핀마이크, 자막은 브루로 규정 안에서</td><td>2부 브루 파트의 첫 비법노트입니다. 촬영 체크리스트부터 자막·컷 편집까지 한 흐름으로 묶습니다.</td></tr>
+      <tr><td><b>평가는 3월에 설계한다</b><br>역량 → 검사 도구 → 문항 → 검증. 근거 없는 설문지 금지, 기록은 활동한 그날</td><td>4부 평가 장을 여는 글로 넣고, 평가 섹션마다 '사전에 정할 문항'을 먼저 보여 줍니다.</td></tr>
+      <tr><td><b>수업 영상은 화면보다 소리</b><br>가로·삼각대·핀마이크, 자막은 브루로 규정 안에서</td><td>3부 브루 파트의 첫 비법노트입니다. 촬영 체크리스트부터 자막·컷 편집까지 한 흐름으로 묶습니다.</td></tr>
       <tr><td><b>증거 사진에는 AI를 쓰지 않는다</b><br>AI를 썼다면 검증하고, 밝히고, 기록한다</td><td>모든 섹션 끝에 'AI 사용 표기' 박스를 두고, 4부에 증거 사진 원칙을 비법노트로 넣습니다.</td></tr>
       <tr><td><b>2027 비장의 무기는 질문 중심 수업</b><br>에듀넷 표기 '질문 중심 수업', 정책 이름 「질문하는 학교」</td><td>AI이솦·Gemini 섹션마다 교사 발문 카드를 붙여, AI 활용이 질문하는 수업으로 이어지게 합니다.</td></tr>
-      <tr><td><b>평가에 진심인 교사가 보인다</b><br>"이 연구를 아이들에게 어떻게 평가했니"를 자세히 보여 주는 기록이 앞으로 높이 평가받는다</td><td>3부 평가 장을 책의 무게중심으로 둡니다. 활동 소개보다 '어떻게 평가했는가'를 먼저 쓰는 섹션 순서를 씁니다.</td></tr>
-      <tr><td><b>AI 시대, 교사 전문성은 구술평가에서</b><br>AI가 대신 써 줄 수 있는 결과물보다 아이가 말로 설명하는 과정을 교사가 직접 듣는다</td><td>3부에 구술평가 비법노트를 새로 두고, 스노클AI 섹션을 '풀이 과정 말하기' 구술평가로 엮습니다.</td></tr>
+      <tr><td><b>평가에 진심인 교사가 보인다</b><br>"이 연구를 아이들에게 어떻게 평가했니"를 자세히 보여 주는 기록이 앞으로 높이 평가받는다</td><td>4부 평가 장을 책의 무게중심으로 둡니다. 활동 소개보다 '어떻게 평가했는가'를 먼저 쓰는 섹션 순서를 씁니다.</td></tr>
+      <tr><td><b>AI 시대, 교사 전문성은 구술평가에서</b><br>AI가 대신 써 줄 수 있는 결과물보다 아이가 말로 설명하는 과정을 교사가 직접 듣는다</td><td>4부에 구술평가 비법노트를 새로 두고, 스노클AI 섹션을 '풀이 과정 말하기' 구술평가로 엮습니다.</td></tr>
       <tr><td><b>사진 100장보다 데이터</b><br>아이들이 참여한 웹앱에 남은 결과물과 소감이 수업을 했다는 가장 강한 근거</td><td>섹션마다 '남길 것' 칸에 학생 데이터가 어디에 쌓이는지 적습니다. 바이브코딩 웹앱은 질적 자료를 모으는 도구로 소개합니다.</td></tr>
       <tr><td><b>사전·사후 설문은 구글 폼으로</b><br>타임스탬프가 결백을 증명한다. 공인 검사 도구를 재구성하고 출처를 밝힌다</td><td>평가 설계 비법노트에 구글 폼 원칙과 검사 도구 찾는 AI 질문 예시를 함께 넣습니다.</td></tr>
-      <tr><td><b>AI이솦이 초등 AI 수업의 판도를 바꾼다</b><br>그동안 초등 학생은 생성형 AI를 직접 쓸 수 없어 교사가 만든 챗봇이나 캔바 AI로 우회했다</td><td>1부를 AI이솦으로 엽니다. 학기초 초상권 동의서를 받을 때 보호자 AI이솦 가입 안내를 함께 보내는 법을 비법노트로 넣습니다.</td></tr>
+      <tr><td><b>AI이솦이 초등 AI 수업의 판도를 바꾼다</b><br>그동안 초등 학생은 생성형 AI를 직접 쓸 수 없어 교사가 만든 챗봇이나 캔바 AI로 우회했다</td><td>2부를 AI이솦으로 엽니다. 학기초 초상권 동의서를 받을 때 보호자 AI이솦 가입 안내를 함께 보내는 법을 비법노트로 넣습니다.</td></tr>
       <tr><td><b>수업 영상은 보고서만큼 무겁다</b><br>수업혁신 쪽 수상자들 사이에서는 '보고서 5, 영상 5'라는 말이 나온다</td><td>브루 파트를 따로 세운 이유입니다. 촬영·자막·편집을 한 흐름으로 묶고, 수업 나눔과 증거 자료 활용까지 다룹니다.</td></tr>
       <tr><td><b>AI로 만든 학생 사진, 자기 표절은 끝</b><br>지난 기록을 AI로 주제만 바꿔 다시 내는 일도 안 된다. 제출 전 AI 활용률 점검</td><td>'AI 사용 표기' 박스와 증거 사진 원칙 비법노트의 근거로 씁니다.</td></tr>
     </tbody>
@@ -381,7 +382,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section class="view" id="v-check"><div class="band"><div class="wrap">
   <h2>출판사와 함께 정할 것</h2>
   <ul class="ok">
-    <li><b>분량과 섹션 수</b><span>1권(4부 29섹션, 약 410쪽)과 같은 뼈대로 맞췄고, 예비 섹션 9개는 출판사 의견에 따라 바꿔 넣을 수 있습니다.</span></li>
+    <li><b>분량과 섹션 수</b><span>1권(4부 29섹션, 약 410쪽)과 같은 뼈대로 맞췄고, 예비 섹션 8개는 출판사 의견에 따라 바꿔 넣을 수 있습니다.</span></li>
     <li><b>출간 시점</b><span>신학기 준비 시즌(1~2월) 또는 2학기 시작 전(7~8월) 중 선택. 집필 일정은 후자 기준으로 짰습니다.</span></li>
     <li><b>공저 구성</b><span>단독 집필 또는 학년군별 공저. 학년군 태그 구조라 공저 분담도 쉽습니다.</span></li>
     <li><b>도구 화면과 로고 사용</b><span>수록 도구사별 화면 캡처·로고 사용 허락 절차, 학생 결과물 게재 동의 양식.</span></li>
@@ -430,72 +431,70 @@ gsheets:["구글 시트","증거","설문·점수를 표와 그래프로","교�
 const ext={octostudio:"svg",padlet:"svg",clipo:"svg",gnotebook:"svg",michael:"svg"};
 const src=k=>`tools/${k}.${ext[k]||"png"}`;
 const ico=k=>`<img src="${src(k)}" alt="${T[k][0]}" title="${T[k][0]}" loading="lazy">`;
-const S=(n,s,g,t,tools)=>({n,s,g,t,tools,c:1});
-const R=(n,s,g,t,tools)=>({n,s,g,t,tools,c:0});
-const N=(t,tools=[])=>({note:1,t,tools});
+const S=(n,s,g,t,tools,own=[])=>({n,s,g,t,tools,own,c:1});
+const R=(n,s,g,t,tools,own=[])=>({n,s,g,t,tools,own,c:0});
+const N=(t,tools=[],own=[])=>({note:1,t,tools,own});
 const P=[
-{no:"Part 1",h:"수업 준비·활동·결과물로 완성하는 초등 AI 수업 설계",d:"학기 흐름에 맞춘 첫 AI 수업부터 교과 활동, 아이들이 손에 쥐는 결과물까지. EBS AI이솦으로 학생이 직접 AI를 쓰는 초등 수업의 길을 엽니다.",flag:"AI이솦 신규",ch:[
- {h:"Chapter 01 학기 흐름에 맞춘 초등 AI 수업 로드맵",tag:1,s:[
- S("001","학기초","3~6","띵커벨로 '나를 맞춰 봐' 자기소개 퀴즈 만들기",["tkbell"]),
- S("002","학기초","5~6","AI이솦 'AI탐험가'로 우리 반 첫 AI 수업 열기",["ebsai"]),
- N("초상권 동의서와 함께 보내는 AI이솦 보호자 가입 안내문",["ebsai"]),
- S("003","전환기","3~6","위툰으로 '이어질 이야기' AI 웹툰 만들기",["wetoon"]),
- S("004","전환기","3~6","라포라포 QR 방탈출로 모둠 미션 수업하기",["raporapo"]),
- S("005","학기말","3~6","Suno로 우리 반 노래 만들기",["suno"])]},
- {h:"Chapter 02 교과에 적용하는 초등 AI 수업 활동",s:[
- S("001","연중","5~6","AI이솦과 엔트리로 우리 반 분류 모델 만들기",["ebsai","entry"]),
- S("002","연중","3~6","비상 매쓰캔버스로 수학 개념 눈으로 탐구하기",["mathcanvas"]),
- S("003","연중","3~6","미래엔 초코클래스로 수준별 맞춤 학습 운영하기",["chococlass"]),
- S("004","연중","3~6","블루킷 협력 모드로 단원 복습 게임 운영하기",["blooket"]),
- N("정답률 리포트로 '다시 가르칠 지점' 찾기",["blooket","gimkit"]),
- S("005","연중","교사","나노바나나 3로 수업 삽화와 학습 카드 만들기",["nanobanana"]),
- R("006","연중","3~6","김킷으로 어휘·연산 반복 학습 리그 열기",["gimkit"]),
- R("007","연중","전학년","비바샘 샘퀴즈로 단원 마무리 퀴즈쇼 하기",["samquiz"]),
- R("008","연중","1~2","옥토스튜디오로 사진과 소리를 넣은 첫 코딩 하기",["octostudio"]),
- R("009","연중","3~6","미리캔버스로 단원 정리 카드뉴스 만들기",["miricanvas"])]}]},
-{no:"Part 2",h:"브루로 완성하는 초등 AI 영상 수업",d:"초등 교실에서 가장 반응이 크고 오래 남는 결과물은 영상입니다. 교사의 수업 영상과 아이들의 영상 프로젝트를 브루 하나로 엮습니다.",flag:"영상 특화",ch:[
+{no:"Part 1",h:"마음과 관계로 여는 초등 AI 교실",d:"학생의 마음과 관계를 수업의 출발점으로 삼습니다. 감정 데이터는 평가가 아니라 더 잘 돕기 위한 신호입니다. 놀이와 협력 게임으로 교실을 함께 회복하는 공동체로 만듭니다.",flag:"사회정서",ch:[
+ {h:"Chapter 01 학기 흐름에 맞춘 마음·관계 로드맵",tag:1,s:[
+ S("001","학기초","3~6","띵커벨 '나를 맞춰 봐'로 서로 알아 가기",["tkbell"]),
+ S("002","학기초","전학년","심스페이스 감정 체크인으로 마음 출석부 열기",["seamspace"],["https://feelofmomo.gottkf12087.workers.dev/","https://gottkf1208.github.io/warmword/"]),
+ S("003","전환기","3~6","라포라포 QR 방탈출로 모둠이 함께 탈출하기",["raporapo"],["https://lumos-sel.higgsfield.app"]),
+ S("004","전환기","3~6","블루킷 협력 모드로 '함께 이기는' 복습하기",["blooket"]),
+ S("005","학기말","전학년","우리 반 사진관에 한 해의 마음 한 문장 남기기",["canva"],["https://xmas.dumokquoka.com/"]),
+ N("감정 데이터 읽기: 마음 출석률·말문 열림·학습 진입 신호",["seamspace"],["https://gottkf1208.github.io/sel-training/"])]},
+ {h:"Chapter 02 교과에 녹이는 사회정서 수업",s:[
+ S("001","학기초","교사","클래시파이로 학생 성향 읽고 첫 모둠 짜기",["classify"]),
+ S("002","연중","5~6","티볼 리그 게임으로 규칙과 협력 배우기",["gemini"],["https://quokka-tball.higgsfield.app","https://maeum-studio.higgsfield.app"]),
+ S("003","연중","5~6","꽃가루 탐정단으로 과학 협력 미션 해결하기",["gemini"],["https://gottkf1208.github.io/applesel/","https://gottkf1208.github.io/selgarden/"]),
+ N("윤리시티로 우리 반 공정한 규칙 정하기: 초등 AI 윤리 첫 수업",["gemini"],["https://ethic-city.gottkf12087.workers.dev"]),
+ R("004","연중","3~6","김킷으로 어휘·연산 반복 학습 리그 열기",["gimkit"]),
+ R("005","연중","전학년","비바샘 샘퀴즈로 단원 마무리 퀴즈쇼 하기",["samquiz"])]}]},
+{no:"Part 2",h:"AI이솦과 프로젝트로 완성하는 초등 AI 수업",d:"그동안 초등 학생은 생성형 AI를 직접 쓰기 어려웠습니다. AI이솦으로 그 문이 열렸습니다. 저자가 교실에서 직접 해 본 교과 프로젝트에 AI를 녹입니다. AI는 답을 주지 않고 사고의 길을 안내합니다.",flag:"AI이솦 신규",ch:[
+ {h:"Chapter 01 AI이솦으로 여는 학생의 첫 AI",s:[
+ S("001","학기초","5~6","AI이솦 'AI탐험가'로 우리 반 첫 AI 수업 열기",["ebsai"]),
+ S("002","학기말","5~6","AI이솦으로 '산타의 마켓' 겨울 프로젝트 하기",["ebsai"],["https://1210.dumokquoka.com/"]),
+ S("003","연중","5~6","AI 개념극장으로 AI 원리 3분 만에 이해하기",["ebsai"],["https://gottkf1208.github.io/ai-concept-theater/"]),
+ N("초상권 동의서와 함께 보내는 AI이솦 보호자 가입 안내문",["ebsai"])]},
+ {h:"Chapter 02 교과를 잇는 AI 프로젝트 수업",s:[
+ S("001","연중","3~6","나노바나나 3로 내 마음을 담은 동화책 만들기",["nanobanana"],["https://gottkf1208.github.io/donghwa-studio/","https://gottkf1208.github.io/quokastorymaker/"]),
+ S("002","연중","5~6","매쓰캔버스로 AI 미술관 수학 도슨트 되기",["mathcanvas"],["https://gottkf1208.github.io/mathtool/"]),
+ S("003","연중","5~6","세계 랜드마크 탐험대로 지도 위 세계 탐구하기",["gemini"],["https://gottkf1208.github.io/landmark-explorer/"]),
+ S("004","연중","5~6","엔트리와 라이프봇으로 생활 속 불편을 피지컬 AI로 풀기",["entry"],["https://lifebot.pages.dev","https://lifebot-build.gottkf12087.workers.dev"]),
+ S("005","연중","4~6","통일열차와 DMZ 평화로봇으로 평화 감수성 키우기",["entry"],["https://tongil-train.higgsfield.app/","https://dmz-robot.gottkf12087.workers.dev"]),
+ N("바이브코딩으로 우리 반 수업 웹앱 만들기: 사진 100장보다 강한 학생 데이터",["claude"],["https://gottkf1208.github.io/quoka-archive/"]),
+ R("006","연중","3~6","미래엔 초코클래스로 수준별 맞춤 학습 운영하기",["chococlass"]),
+ R("007","연중","1~2","옥토스튜디오로 사진과 소리를 넣은 첫 코딩 하기",["octostudio"]),
+ R("008","연중","3~6","Suno로 교과 개념송 만들기",["suno"])]}]},
+{no:"Part 3",h:"브루로 완성하는 초등 AI 영상 수업",d:"초등 교실에서 가장 반응이 크고 오래 남는 결과물은 영상입니다. 저자가 연수에서 수없이 시연해 온 브루 작업을 교사의 수업 영상과 아이들의 영상 프로젝트로 나눠 담습니다.",flag:"영상 특화",ch:[
  {h:"Chapter 01 교사를 위한 브루 영상 기본기",s:[
- S("001","연중","교사","브루로 수업 녹화본에 자동 자막 달기",["vrew"]),
- S("002","연중","교사","브루로 글자 지우듯 컷 편집하기",["vrew"]),
- N("수업 영상은 화면보다 소리: 가로 촬영·삼각대·핀마이크 체크리스트",["vrew"]),
- S("003","연중","교사","브루 AI 영상으로 단원 도입 영상 만들기",["vrew"])]},
+ S("001","연중","교사","브루로 수업 녹화본에 자막 달고 컷 편집하기",["vrew"],["https://gottkf1208.github.io/vrew-talk/"]),
+ S("002","학기말","교사","브루로 그림 한 장에서 어린 왕자 졸업 영상 만들기",["vrew","nanobanana"],["https://vrewsample.dumokquoka.com/"]),
+ S("003","학기말","교사","브루로 '받고 싶은 크리스마스 선물' AI 쇼츠 만들기",["vrew","gemini"],["https://gottkf1208.github.io/christmas-shorts/"]),
+ N("수업 영상은 화면보다 소리: 가로 촬영·삼각대·핀마이크",["vrew"])]},
  {h:"Chapter 02 학생과 함께 만드는 영상 프로젝트",s:[
- S("001","연중","5~6","브루로 모둠 뉴스 리포트 영상 만들기",["vrew"]),
+ S("001","연중","5~6","우리 반 뉴스룸: 태블릿으로 찍고 브루로 다듬기",["vrew"],["https://newsroom.dumokquoka.com/"]),
  S("002","전환기","5~6","나노바나나 3·Flow·브루로 1분 그림책 애니메이션 만들기",["nanobanana","flow","vrew"]),
- S("003","학기말","전학년","브루로 우리 반 1년 회고 영상 만들기",["vrew","canva"]),
+ S("003","학기말","전학년","브루로 우리 반 1년 회고 영상 만들기",["vrew"]),
  N("학생 얼굴·목소리 공개 범위와 초상권 동의 문구",["vrew"]),
- R("004","학기초","교사","브루 AI 목소리로 학부모 안내 영상 만들기",["vrew"]),
- R("005","연중","5~6","AI이솦 탐구 결과를 브루로 1분 발표 영상 만들기",["ebsai","vrew"])]}]},
-{no:"Part 3",h:"AI로 더 정확하게, 초등 평가와 학교생활기록부",d:"평가는 끝에 매기는 점수가 아니라 처음에 정하는 설계입니다. 3월에 무엇을 남길지 정하고, 활동한 그날 기록하고, 그 근거로 생활기록부를 씁니다.",flag:"저자 인사이트",ch:[
+ R("004","학기초","교사","브루 AI 목소리로 학부모 안내 영상 만들기",["vrew"])]}]},
+{no:"Part 4",h:"AI로 더 정확하게, 평가·생활기록부와 업무",d:"평가는 끝에 매기는 점수가 아니라 처음에 정하는 설계입니다. 아이가 말로 설명하는 과정을 교사가 듣고, 활동한 그날 근거를 남기고, 그 근거로 기록합니다. 아낀 시간은 연구로 돌립니다.",flag:"저자 인사이트",ch:[
  {h:"Chapter 01 학생 활동 평가와 피드백",s:[
- S("001","연중","3~6","레드멘타로 수준별 활동지 만들고 손글씨 채점하기",["redmenta"]),
- S("002","연중","5~6","스노클AI로 '풀이 과정 말하기' 구술평가하기",["snorkl"]),
- N("AI 시대 교사의 전문성은 구술평가에서: 아이가 말하고 교사가 듣는다",["snorkl"]),
- S("003","연중","교사","클리포로 성취기준 루브릭 만들고 서술형 채점하기",["clipo"]),
- R("004","연중","3~6","미래엔 AI 클래스로 단원 형성평가지 만들기",["mirae-aiclass"])]},
- {h:"Chapter 02 행동특성 및 종합의견과 교과 세특 작성하기",s:[
- S("001","학기말","교사","클래시파이 분석으로 행동특성 및 종합의견 초안 잡기",["classify"]),
- S("002","학기말","교사","제미나이 노트북으로 관찰 메모를 학생별 기록으로 묶기",["gnotebook"]),
- N("Claude로 문장 다듬고 교사 판단 표시하기",["claude"])]},
- {h:"Chapter 03 관찰과 근거 기록 관리",s:[
- S("001","연중","전학년","심스페이스 감정 체크인으로 마음 출석부 만들기",["seamspace"]),
- S("002","연중","교사","구글 폼으로 사전·사후 설문하고 변화 기록하기",["gforms","gsheets"]),
- N("증거 사진에는 AI를 쓰지 않는다: 손질과 생성의 경계",["nanobanana"])]}]},
-{no:"Part 4",h:"AI로 가볍게 끝내는 학급 운영과 행정 업무",d:"학부모 소통과 학교 문서를 줄이고, 아낀 시간을 연구로 돌립니다. 저자의 연수 「AI 작업실에서 끝내는 연구대회 보고서」를 책으로 옮긴 장이 함께 있습니다.",flag:"저자 연수",ch:[
- {h:"Chapter 01 학급 운영과 학부모 소통",s:[
- S("001","학기초","교사","마이클로 한글(HWP) 가정통신문 쓰기",["michael"]),
- S("002","학기초","교사","클래시파이로 학생 성향 읽고 첫 모둠 짜기",["classify"]),
- S("003","연중","교사","Canva로 학급 행사 안내 웹페이지 만들기",["canva"]),
- R("004","학기초","3~6","패들렛으로 우리 반 약속 함께 만들기",["padlet"])]},
- {h:"Chapter 02 교무·행정 문서와 연구대회 보고서",s:[
- S("001","연중","교사","NotebookLM으로 우리 학교 업무 챗봇 만들기",["gnotebook"]),
- N("초등 AI 도구 연령·계정·비용 한눈표",["ebsai","gemini","chatgpt","claude"]),
- S("002","연중","교사","AI 작업실로 연구 주제부터 보고서 뼈대까지 세우기",["claude","gdocs"]),
- S("003","연중","교사","만능 활동지 틀로 프로젝트와 차시 브랜딩하기",["michael","miricanvas"]),
- R("004","연중","교사","ChatGPT로 수업 지도안과 활동지 초안 만들기",["chatgpt"])]}]},
+ S("001","연중","5~6","스노클AI로 '풀이 과정 말하기' 구술평가하기",["snorkl"]),
+ S("002","연중","3~6","레드멘타로 활동지 만들고 평가 결과 분석하기",["redmenta"],["https://gottkf1208.github.io/redmenta-dashboard/"]),
+ S("003","연중","교사","클리포로 루브릭 만들고 서술형 채점하기",["clipo"]),
+ N("AI 시대 교사의 전문성은 구술평가에서: 아이가 말하고 교사가 듣는다",["snorkl"])]},
+ {h:"Chapter 02 생활기록부와 학교 업무",s:[
+ S("001","연중","교사","쿼카 마스킹으로 개인정보 가리고 AI에 넣기",["michael"],["https://cnfta.dumokquoka.com/tools/masking/"]),
+ S("002","학기말","교사","제미나이 노트북으로 관찰 메모를 생활기록부 근거로 묶기",["gnotebook"]),
+ S("003","연중","교사","마이클로 한글 가정통신문과 계획서 쓰기",["michael"],["https://cnfta.dumokquoka.com/"]),
+ S("004","연중","교사","AI 작업실로 연구 주제부터 보고서 뼈대까지 세우기",["claude"],["https://report.dumokquoka.com"]),
+ N("증거 사진에는 AI를 쓰지 않는다: 손질과 생성의 경계",["nanobanana"]),
+ R("005","학기말","교사","클래시파이로 행동특성 및 종합의견 초안 잡기",["classify"]),
+ R("006","연중","교사","구글 폼으로 사전·사후 설문하고 변화 기록하기",["gforms"])]}]},
 {no:"부록",h:"찾아보기",d:"",ch:[{h:"부록",s:[
  S("D","연중","교사","찾아보기",[])]}]}];
-const KEY="elem-toc-v3";
+const KEY="elem-toc-v4";
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
@@ -520,10 +519,10 @@ const draw=()=>{
     if(isBody(s)&&!s.c){spare.push(`<div class="row ts"><span class="tsn">예비</span><span class="tt">${esc(s.t)}</span><span class="tg">${esc(s.s)}</span>${editing?`<span class="ctl"><button type="button" data-a="in" data-id="${id}">넣기</button></span>`:""}</div>`);return;}
     s.tools.forEach(t=>used[t]=(used[t]||0)+1);
     const page=String(pg).padStart(3,"0");
-    if(s.note){h+=`<div class="row ts nt" data-id="${id}"><span class="tsn"></span><span class="tb">Teacher's 비법노트</span><span class="tt" data-e="${id}|t">${esc(s.t)}</span><i class="ld"></i><span class="pg">${page}</span>${ctl([["up","위로"],["dn","아래로"],["rm","빼기"]])}</div>`;pg+=4;return;}
+    if(s.note){h+=`<div class="row ts nt" data-id="${id}"><span class="tsn"></span><span class="tb">Teacher's 비법노트</span><span class="tt"><span data-e="${id}|t">${esc(s.t)}</span>${(s.own&&s.own.length)?`<a class="own" href="${s.own[0]}" target="_blank" rel="noopener">저자 웹앱</a>`:""}</span><i class="ld"></i><span class="pg">${page}</span>${ctl([["up","위로"],["dn","아래로"],["rm","빼기"]])}</div>`;pg+=4;return;}
     if(isBody(s))cnt++;
     const no=isApx?s.n:isPro?"000":String(++k).padStart(3,"0");
-    h+=`<div class="row ts" data-id="${id}"><span class="tsn">${no}</span>${(!isApx&&c.tag)?`<span class="tg"><span data-e="${id}|s">${esc(s.s)}</span></span>`:"<span></span>"}<span class="tt" data-e="${id}|t">${esc(s.t)}</span><i class="ld"></i><span class="pg">${page}</span>${isBody(s)?ctl([["up","위로"],["dn","아래로"],["rm","빼기"]]):""}</div>`;
+    h+=`<div class="row ts" data-id="${id}"><span class="tsn">${no}</span>${(!isApx&&c.tag)?`<span class="tg"><span data-e="${id}|s">${esc(s.s)}</span></span>`:"<span></span>"}<span class="tt"><span data-e="${id}|t">${esc(s.t)}</span>${(s.own&&s.own.length)?`<a class="own" href="${s.own[0]}" target="_blank" rel="noopener">저자 웹앱</a>`:""}</span><i class="ld"></i><span class="pg">${page}</span>${isBody(s)?ctl([["up","위로"],["dn","아래로"],["rm","빼기"]]):""}</div>`;
     pg+=isApx?(s.n==="D"?2:8):10;
    });
    if(editing&&!isApx&&!isPro)h+=`<div class="row add"><button type="button" data-a="add" data-id="${pi}|${ci}">+ 이 장에 섹션 추가</button></div>`;
