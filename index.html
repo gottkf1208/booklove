@@ -726,7 +726,7 @@ document.getElementById("copy").addEventListener("click",async ev=>{
 window.drawTools=()=>{document.getElementById("tools").innerHTML=Object.keys(T).map(k=>{const [n,c,l,w,u,b]=T[k];return `<div class="tool"><img src="${src(k)}" alt="" loading="lazy"><div><b>${n}</b><p>${l}</p><div class="w"><span>${c} · ${w} · 목차 ${used[k]||0}곳</span><a href="${u}" rel="noopener">공식 사이트</a>${b?`<a href="${b}" rel="noopener">저자 블로그 실천기</a>`:""}</div></div></div>`}).join("");};
 document.getElementById("vers").innerHTML=VERS.map((v,i)=>`<button type="button" role="tab" aria-selected="${i===VI}" data-v="${i}">${v.n}</button>`).join("");
 document.getElementById("vdesc").textContent=VERS[VI].d;
-document.getElementById("dl").insertAdjacentHTML("beforeend",VERS.map((v,i)=>`<a href="docs/toc-${i+1}.docx" download="바로쓰는AI_초등편_목차_${v.n.replace(/\s*·\s*/,"_").replace(/[·\s]/g,"")}.docx">${v.n.split(" · ")[0]} ${v.n.split(" · ")[1]} (.docx)</a>`).join(""));
+document.getElementById("dl").insertAdjacentHTML("beforeend",VERS.map((v,i)=>`<a href="${/dumokquoka\.com$|github\.io$|^localhost$/.test(location.hostname)?"":"https://booklove.dumokquoka.com/"}docs/toc-${i+1}.docx" download="바로쓰는AI_초등편_목차_${v.n.replace(/\s*·\s*/,"_").replace(/[·\s]/g,"")}.docx">${v.n.split(" · ")[0]} ${v.n.split(" · ")[1]} (.docx)</a>`).join(""));
 document.getElementById("vers").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;try{localStorage.setItem("elem-toc-ver",b.dataset.v)}catch(err){}location.hash="toc";location.reload();});
 draw();
 const tk=Object.keys(T).map(k=>`<span><img src="${src(k)}" alt="">${T[k][0]}</span>`).join("");
