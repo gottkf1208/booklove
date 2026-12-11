@@ -657,12 +657,11 @@ const VERS=[
  {n:"1안 · 1권 미러형",d:"1권 차례의 부·장 제목과 장별 섹션 수를 그대로 따르고 도구만 초등으로 바꾼 안. 시리즈 통일감이 가장 큼.",P:V1},
  {n:"2안 · 교실의 1년형",d:"3월 첫 만남 → 1학기 → 2학기 → 학기 말 기록까지, 초등 담임의 한 해 순서대로 읽히는 안.",P:V2},
  {n:"3안 · 프로젝트형",d:"동화책, 수학 도슨트, 통일열차, 뉴스룸, 졸업 영상처럼 저자가 실제로 한 프로젝트를 축으로 묶은 안.",P:V3},
- {n:"4안 · AI이솦·브루 선점형",d:"지금 가장 뜨거운 AI이솦과 브루를 1·2부 전면에 세운 안. 시의성과 마케팅 포인트가 가장 셈.",P:V4},
- {n:"5안 · 마음·관계형",d:"사회정서로 시작해 함께 배우고, 마음과 성장을 기록하는 흐름. 저자의 사회정서교육 전문성이 가장 잘 보이는 안.",P:V5}];
+ {n:"4안 · 마음·관계형",d:"사회정서로 시작해 함께 배우고, 마음과 성장을 기록하는 흐름. 저자의 사회정서교육 전문성이 가장 잘 보이는 안.",P:V5}];
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v7-"+VI;
+const KEY="elem-toc-v8-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
