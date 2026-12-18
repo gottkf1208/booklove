@@ -828,7 +828,7 @@ const V6=[
  N("에듀베이지로 보는 블루킷 게임 가이드",["blooket"]),
  S("002","학기 말","저","패들렛 아케이드로 방학 안전 게임 만들기",["padlet"]),
  S("003","학기 중","저","Suno와 캔바로 체육대회 응원하기",["suno","canva"]),
- N("한 학기 마음 날씨 읽기",["seamspace"])]},
+ N("심스페이스로 한 학기 마음 날씨 읽기",["seamspace"])]},
  {h:"Chapter 02 관찰하고 표현하는 수업",k:"수업",tag:1,pp:6,s:[
  S("001","학기 중","5~6","과학 · 엔트리로 식물 분류 AI 만들기",["entry"]),
  S("002","학기 중","3~6","영어 · AI 이솦으로 역할극 말하기",["ebsai"]),
@@ -852,9 +852,7 @@ const V6=[
  {h:"Chapter 03 2학기 업무와 상담",k:"업무",tag:1,pp:6,s:[
  S("001","학기 중","교사","제미나이 스킬로 체험학습 안내문 쓰기",["gemini"]),
  S("002","상담","교사","ChatGPT로 상담 질문지 만들기",["chatgpt"]),
- S("003","학기 중","교사","제미나이 스킬로 공문·품의서 쓰기",["gemini"]),
- N("브루로 공개수업 나눔 영상 만들기",["vrew"]),
- N("브루 AI 목소리로 내레이션 넣기",["vrew"])]},
+ S("003","학기 중","교사","제미나이 스킬로 공문·품의서 쓰기",["gemini"])]},
  {h:"Chapter 04 가을의 프로젝트 · 공동체를 생각하다",k:"프로젝트",tag:1,pp:16,s:[
  S("001","학기 중","5~6","우리가 기억할 이야기, 그림책 애니메이션 만들기",["tooning","nanobanana","flow","vrew"])]}]},
 {no:"Part 4",h:"겨울, 지구를 생각하며 한 해를 매듭짓는 계절",d:"",ch:[
@@ -944,7 +942,7 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v23-"+VI;
+const KEY="elem-toc-v24-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
