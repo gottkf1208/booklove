@@ -877,10 +877,10 @@ const V6=[
 {no:"Epilogue",h:"다시 봄을 기다리며",d:"",ch:[
  {h:"다시 봄으로",s:[]}]},
 {no:"부록",h:"부록",d:"",ch:[{h:"부록",s:[
- S("A","연중","교사","도구별 나이·계정 한눈에 보기",[]),
- S("B","연중","교사","프롬프트와 앱 QR 모음 사이트",[]),
- S("C","연중","교사","학부모에게 보낼 안내 한 줄 모음",[]),
- S("E","연중","교사","이름이 바뀐 AI 도구",[]),
+ S("A","연중","교사","AI 도구별 연령·계정 체크리스트",[]),
+ S("B","연중","교사","프롬프트·앱 QR 모음",[]),
+ S("C","연중","교사","AI 수업 학부모 안내문 모음",[]),
+ S("E","연중","교사","바뀐 AI 도구 이름과 기능",[]),
  S("F","연중","교사","에듀베이지 수업 가이드 QR 모음",[]),
  S("D","연중","교사","찾아보기",[])]}]}];
 const V7=[
@@ -944,7 +944,7 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v18-"+VI;
+const KEY="elem-toc-v19-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
