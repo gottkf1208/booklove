@@ -841,10 +841,10 @@ const V6=[
  {h:"Chapter 04 여름의 프로젝트 · 우리를 배우다",k:"프로젝트",tag:1,pp:16,s:[
  S("001","학기 말","5~6","우리 반 평화 뉴스 만들기",["tooning","vrew"])]}]},
 {no:"Part 3",h:"가을, 우리 공동체로 시선을 넓히는 계절",d:"",ch:[
- {h:"Chapter 01 관계를 다시 짜는 2학기",k:"학급 경영",tag:1,pp:6,s:[
+ {h:"Chapter 01 2학기, 관계를 다시 잇다",k:"학급 경영",tag:1,pp:6,s:[
  S("001","학기 중","교사","클래시파이로 2학기 모둠 다시 짜기",["classify"]),
  S("002","학기 중","저","블루킷 협력 모드로 함께 이기기",["blooket"])]},
- {h:"Chapter 02 묻고 따지며 넓히는 수업",k:"수업",tag:1,pp:6,s:[
+ {h:"Chapter 02 묻고 판단하고 확장하는 수업",k:"수업",tag:1,pp:6,s:[
  S("001","학기 중","5~6","사회 · 제미나이 노트북으로 우리 고장 탐구하기",["gnotebook"]),
  S("002","학기 중","5~6","수학 · 매쓰캔버스로 수학 도슨트 되기",["mathcanvas"]),
  S("003","학기 중","교사","사회 · 캔바 AI 커넥터로 단원 정리하기",["canva","chatgpt","claude"]),
@@ -861,7 +861,7 @@ const V6=[
  {h:"Chapter 01 고마움을 남기고 헤어지다",k:"학급 경영",tag:1,pp:6,s:[
  S("001","학기 말","저","패들렛으로 롤링페이퍼 남기기",["padlet"]),
  S("002","학기 말","저","브루로 우리 반 1년 회고 영상 만들기",["vrew"])]},
- {h:"Chapter 02 빈틈을 찾아 메우는 수업",k:"수업",tag:1,pp:6,s:[
+ {h:"Chapter 02 배움의 빈틈을 채우는 수업",k:"수업",tag:1,pp:6,s:[
  S("001","학기 말","5~6","수학 · 스노클AI로 풀이 과정 말하기",["snorkl"]),
  S("002","학기 말","저","수학 · 캔바 코드로 복습 게임 만들기",["canva"]),
  N("클래스룸 제미나이로 방학 복습 문제 만들기",["gemini"])]},
@@ -944,7 +944,7 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v19-"+VI;
+const KEY="elem-toc-v20-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
