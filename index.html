@@ -493,6 +493,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <li><b>제목과 표지</b><span>시리즈 이름 유지에 사계절 부제(후보 'AI의 사계', 'AI 교실 백과사전'). 표지 색은 계절별 노랑·빨강·갈색·흰색 아이디어.</span></li>
     <li><b>2022 개정 교육과정 역량 표시</b><span>섹션마다 핵심 역량을 표시할지 정합니다.</span></li>
     <li><b>학습지원 소프트웨어 안내</b><span>교육부 학습지원 소프트웨어 선정을 학교가 해마다 새로 받아야 합니다. 도구마다 '학교 승인 필요' 표시를 할지, 부록 한눈표에 넣을지 정합니다.</span></li>
+    <li><b>부록에 에듀베이지 글 싣기</b><span>황도연 선생님(에듀베이지)이 블루킷 게임별 설명과 PPT를 모두 올려 두셨습니다. 책에서는 QR로 잇고, 부록에 에듀베이지 글을 아주 많이 넣을 수 있습니다. 실을 글과 표기 방식을 함께 정합니다.</span></li>
     <li><b>원고 양식과 화면 캡처 규격</b><span>출판사가 샘플 원고 양식과 캡처 크기를 보내 주기로 했습니다. 저자는 워드로 쓰고 PPT로 화면을 구성합니다.</span></li>
   </ul>
 </div></div></section>
@@ -822,6 +823,7 @@ const V6=[
 {no:"Part 2",h:"여름, 서로를 배려하며 한 학기를 갈무리하는 계절",d:"",ch:[
  {h:"Chapter 01 갈등을 풀고 안전하게 방학을 맞다",k:"학급 경영",tag:1,pp:6,s:[
  S("001","학기 중","3~6","블루킷 퀴즈로 배려·갈등 해결 미션 풀기",["blooket"]),
+ N("블루킷 게임별 설명과 PPT는 에듀베이지 QR로 바로: 예) 'Café로 손님 받는 게임 하기' (황도연 선생님 정리)",["blooket"]),
  S("002","학기 말","저","패들렛 아케이드로 여름방학 안전 퀴즈 게임 만들기",["padlet"]),
  R("003","학기 중","저","체육대회 우리 반 응원가는 Suno로, 응원 포스터는 캔바로",["suno","canva"]),
  N("심스페이스 한 학기 기록으로 우리 반 마음 날씨 읽기",["seamspace"])]},
@@ -877,6 +879,7 @@ const V6=[
  S("B","연중","교사","프롬프트·앱 QR 모음 사이트 안내",[]),
  S("C","연중","교사","학부모 안내 한 줄 모음",[]),
  S("E","연중","교사","바뀐 AI 도구 이름과 기능: Gem은 스킬로, NotebookLM은 제미나이 노트북으로 (QR로 계속 갱신)",[]),
+ S("F","연중","교사","에듀베이지 수업 가이드 QR 모음: 황도연 선생님의 도구별 활용 글, 블루킷 게임별 설명·PPT (메모: 에듀베이지의 주옥같은 글을 아주 많이 넣을 수 있음)",[]),
  S("D","연중","교사","찾아보기",[])]}]}];
 const V7=[
 {no:"Part 1",h:"수업 준비·활동·결과물로 완성하는 초등 AI 수업 설계",d:"",ch:[
@@ -939,11 +942,11 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v11-"+VI;
+const KEY="elem-toc-v12-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
-const isBody=s=>!s.note&&!/^[A-D]$/.test(s.n)&&s.n!=="000";
+const isBody=s=>!s.note&&!/^[A-F]$/.test(s.n)&&s.n!=="000";
 const chName=h=>h.replace(/^Chapter \d+\s*/,"");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let used={},editing=false;
