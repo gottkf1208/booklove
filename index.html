@@ -132,6 +132,7 @@ th{background:var(--soft);font-size:13px;color:var(--sub);font-weight:700}
 .vers button.old{border-style:dashed;font-weight:600;opacity:.75}.vsep{align-self:center;font-size:13px;color:var(--sub);font-weight:700;margin-left:10px}
 .vchg{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:8px 0 14px;font-size:14px}.vchg ul{margin:6px 0 0;padding-left:1.2em;color:var(--sub)}.vchg li{margin:3px 0}
 .tg.ck{margin-left:6px;vertical-align:2px}
+.tg.ck.k-a{color:#fff;background:#1a9cc0;border-color:#1a9cc0}.tg.ck.k-b{color:#fff;background:#e8731c;border-color:#e8731c}.tg.ck.k-c{color:#fff;background:#8a5a3b;border-color:#8a5a3b}.tg.ck.k-d{color:#fff;background:#111;border-color:#111}
 .tg.lo{margin-left:6px;vertical-align:2px;color:#b5651d;border-color:#e8c9a8}
 .own{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 5px;line-height:1.5;text-decoration:none;vertical-align:1px;white-space:nowrap}
 .tsn{font-weight:800;min-width:2.3em;font-variant-numeric:tabular-nums}
@@ -962,7 +963,7 @@ const draw=()=>{
   p.ch.forEach((c,ci)=>{
    let k=0;
    if(!isApx){const num=isPro?"":`Chapter ${String(++chNo).padStart(2,"0")}`;
-    h+=`<div class="row tc"><span class="tcn">${num}</span><span class="tt"><span data-e="${pi}|${ci}|h">${esc(chName(c.h))}</span></span><i class="ld"></i><span class="pg">${String(pg).padStart(3,"0")}</span></div>`;pg+=1;}
+    h+=`<div class="row tc"><span class="tcn">${num}</span><span class="tt"><span data-e="${pi}|${ci}|h">${esc(chName(c.h))}</span>${c.k?` <span class="tg ck k-${c.k.startsWith("학급")?"a":c.k==="수업"?"b":c.k.startsWith("업무")?"c":"d"}">${esc(c.k)}</span>`:""}</span><i class="ld"></i><span class="pg">${String(pg).padStart(3,"0")}</span></div>`;pg+=1;}
    c.s.forEach((s,si)=>{
     const id=`${pi}|${ci}|${si}`;
     if(isBody(s)&&!s.c){spare.push(`<div class="row ts"><span class="tsn">예비</span><span class="tt">${esc(s.t)}</span><span class="tg">${esc(s.s)}</span>${editing?`<span class="ctl"><button type="button" data-a="in" data-id="${id}">넣기</button></span>`:""}</div>`);return;}
