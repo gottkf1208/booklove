@@ -825,7 +825,7 @@ const V6=[
 {no:"Part 2",h:"여름, 서로를 배려하며 한 학기를 갈무리하는 계절",d:"",ch:[
  {h:"Chapter 01 갈등을 풀고 안전하게 방학을 맞다",k:"학급 경영",tag:1,pp:6,s:[
  S("001","학기 중","저","블루킷 퀴즈로 갈등 해결 미션 풀기",["blooket"]),
- N("블루킷 게임 가이드는 에듀베이지 QR로",["blooket"]),
+ N("에듀베이지로 보는 블루킷 게임 가이드",["blooket"]),
  S("002","학기 말","저","패들렛 아케이드로 방학 안전 게임 만들기",["padlet"]),
  S("003","학기 중","저","Suno와 캔바로 체육대회 응원하기",["suno","canva"]),
  N("한 학기 마음 날씨 읽기",["seamspace"])]},
@@ -870,8 +870,8 @@ const V6=[
  S("002","학기 말","교사","행동특성 및 종합의견 초안 쓰기",["gnotebook","classify","gemini"]),
  S("003","학기 말","교사","클리포로 교과학습발달상황 다듬기",["clipo"]),
  S("004","학기 말","교사","바이브코딩으로 업무 도구 만들기",["claude","gemini"]),
- N("Claude로 연구 보고서 엮기",["claude"]),
- N("내년을 위한 빈 대시보드 남기기",["gnotebook","gsheets"])]},
+ N("Claude로 연구 보고서 작성하기",["claude"]),
+ N("제미나이 노트북으로 내년 업무 도우미 만들기",["gnotebook","gsheets"])]},
  {h:"Chapter 04 겨울의 프로젝트 · 지구와 함께 살다",k:"프로젝트",tag:1,pp:16,s:[
  S("001","학기 말","5~6","지구를 위한 산타의 마켓 열기",["ebsai","nanobanana","miricanvas"])]}]},
 {no:"Epilogue",h:"다시 봄을 기다리며",d:"",ch:[
@@ -944,7 +944,7 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v21-"+VI;
+const KEY="elem-toc-v22-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
