@@ -815,7 +815,7 @@ const V6=[
  S("001","학기 초","3~6","창체 · 우리 반 AI 수사대 되기",[]),
  S("002","학기 초","5~6","AI 이솦 시작하기",["ebsai"]),
  S("003","학기 중","3~6","국어 · 위툰으로 이어질 이야기 만들기",["wetoon"]),
- N("Gem을 깔던 수업에서 아이가 묻는 수업으로",["gemini","ebsai"]),
+ N("Gem으로 통제하던 수업에서 아이가 묻는 수업으로",["gemini","ebsai"]),
  N("AI 이솦 보호자 가입 안내",["ebsai"])]},
  {h:"Chapter 03 3월의 업무와 학부모 총회",k:"업무",tag:1,pp:6,s:[
  S("001","학기 초","교사","제미나이 스킬로 알림장·가정통신문 쓰기",["gemini"]),
@@ -944,7 +944,7 @@ const VERS=[
 let VI=0;try{VI=+(localStorage.getItem("elem-toc-ver2")||0)||0}catch(e){}
 if(!VERS[VI])VI=0;
 const P=VERS[VI].P;
-const KEY="elem-toc-v22-"+VI;
+const KEY="elem-toc-v23-"+VI;
 try{const sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.length===P.length)sv.forEach((p,i)=>Object.assign(P[i],p))}catch(e){}
 const ORIG=JSON.stringify(P);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
