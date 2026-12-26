@@ -1,0 +1,4 @@
+(형식 예시, 빌드에 쓰이지 않음)
+{"prompts":[{"title":"1. 게임 만들기","text":"프롬프트 전문"}],
+ "sheets":[{"title":"활동지(PDF)","file":"files/14-02-활동지.pdf"}],
+ "links":[{"title":"노엘마켓","url":"https://..."}]}
