@@ -180,6 +180,7 @@ th{background:var(--soft);font-size:13px;color:var(--sub);font-weight:700}
 .ok b{display:block}.ok span{color:var(--sub);font-size:15px}
 /* MINUTES */
 .mins{display:grid;gap:18px;margin-top:26px}
+.fb{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.fb iframe{display:block;width:100%;height:85vh;border:0}@media(max-width:700px){.fb iframe{height:calc(100svh - 120px)}}.fbnote{color:var(--sub);font-size:14px;margin:8px 0 0}
 .mn{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
 .mn header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;position:static;background:none;border:0}
 .mn time{font-weight:900;font-size:14px;color:var(--sub)}
@@ -300,8 +301,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="mins">
     <article class="mn">
       <header><time>김햇살 · 대표저자</time><h3>브루로 우리 반 1년 회고 영상 만들기</h3></header>
-      <dl><dt>상태</dt><dd>최종 구성에 맞춰 다시 쓰는 중</dd></dl>
-      <p class="ans">플립북 자리: 승인 뒤 공개</p>
+      <dl><dt>상태</dt><dd>플립북으로 읽기</dd></dl>
+      <p class="fbnote">누구나 읽을 수 있고, 의견은 코드를 받은 저자와 출판사만 남깁니다.</p>
+      <div class="fb"><iframe src="https://review.dumokquoka.com/" title="김햇살 샘플 원고 플립북" allow="fullscreen; clipboard-write" allowfullscreen loading="lazy"></iframe></div>
+      <p style="margin:10px 0 0"><a class="btn" href="https://review.dumokquoka.com/" target="_blank" rel="noopener" onclick="const f=this.closest('article').querySelector('iframe');if(f.requestFullscreen){event.preventDefault();f.requestFullscreen()}">크게 보기</a></p>
     </article>
     <article class="mn">
       <header><time>조재범</time><h3>섹션 미정</h3></header>
