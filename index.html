@@ -180,7 +180,7 @@ th{background:var(--soft);font-size:13px;color:var(--sub);font-weight:700}
 .ok b{display:block}.ok span{color:var(--sub);font-size:15px}
 /* MINUTES */
 .mins{display:grid;gap:18px;margin-top:26px}
-.fb{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.fb iframe{display:block;width:100%;height:85vh;border:0}@media(max-width:700px){.fb iframe{height:calc(100svh - 120px)}}.fbnote{color:var(--sub);font-size:14px;margin:8px 0 0}
+.fb{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}.fb iframe{display:block;width:100%;height:85vh;border:0}@media(max-width:700px){.fb iframe{height:calc(100svh - 120px)}}.fbbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.fbbtns .btn{margin:0}.fbnote{color:var(--sub);font-size:14px;margin:8px 0 0}
 .mn{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
 .mn header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;position:static;background:none;border:0}
 .mn time{font-weight:900;font-size:14px;color:var(--sub)}
@@ -297,21 +297,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <!-- TOOLS -->
 <section class="view" id="v-sample"><div class="band"><div class="wrap">
   <h2>샘플 원고</h2>
-  <p class="lead">12월 28일 출판사에 보내는 샘플 원고 3종입니다. 저자마다 한 섹션씩 실제 출간 원고처럼 씁니다. 원고와 플립북은 저자 승인 뒤에 이 자리에 올립니다.</p>
+  <p class="lead">12월 28일 출판사에 보내는 샘플 원고 3종입니다. 저자마다 한 섹션씩 실제 출간 원고처럼 썼어요. 플립북으로 바로 읽고, 원고와 스크린샷도 내려받을 수 있습니다. 남은 한 편은 원고가 오는 대로 올립니다.</p>
   <div class="mins">
     <article class="mn">
       <header><time>김햇살 · 대표저자</time><h3>브루로 우리 반 1년 회고 영상 만들기</h3></header>
       <dl><dt>상태</dt><dd>플립북으로 읽기</dd></dl>
       <p class="fbnote">누구나 읽을 수 있고, 의견은 코드를 받은 저자와 출판사만 남깁니다.</p>
       <div class="fb"><iframe src="https://review.dumokquoka.com/" title="김햇살 샘플 원고 플립북" allow="fullscreen; clipboard-write" allowfullscreen loading="lazy"></iframe></div>
-      <p style="margin:10px 0 0"><a class="btn" href="https://review.dumokquoka.com/" target="_blank" rel="noopener" onclick="const f=this.closest('article').querySelector('iframe');if(f.requestFullscreen){event.preventDefault();f.requestFullscreen()}">크게 보기</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EA%B9%80%ED%96%87%EC%82%B4_%EB%B8%8C%EB%A3%A81%EB%85%84%ED%9A%8C%EA%B3%A0%EC%98%81%EC%83%81.docx" download>원고 다운로드(docx, 12.4MB)</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EA%B9%80%ED%96%87%EC%82%B4_%EB%B8%8C%EB%A3%A81%EB%85%84%ED%9A%8C%EA%B3%A0%EC%98%81%EC%83%81_%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7.zip" download>스크린샷 다운로드(zip, 17.4MB)</a></p>
+      <p class="fbbtns"><a class="btn" href="https://review.dumokquoka.com/" target="_blank" rel="noopener" onclick="const f=this.closest('article').querySelector('iframe');if(f.requestFullscreen){event.preventDefault();f.requestFullscreen()}">크게 보기</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EA%B9%80%ED%96%87%EC%82%B4_%EB%B8%8C%EB%A3%A81%EB%85%84%ED%9A%8C%EA%B3%A0%EC%98%81%EC%83%81.docx" download>원고 다운로드(docx, 12.4MB)</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EA%B9%80%ED%96%87%EC%82%B4_%EB%B8%8C%EB%A3%A81%EB%85%84%ED%9A%8C%EA%B3%A0%EC%98%81%EC%83%81_%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7.zip" download>스크린샷 다운로드(zip, 17.4MB)</a></p>
     </article>
     <article class="mn">
       <header><time>풍덕초등학교 조재범</time><h3>AI로 이름표와 명패 만들기</h3></header>
       <dl><dt>상태</dt><dd>플립북으로 읽기</dd></dl>
       <p class="fbnote">누구나 읽을 수 있고, 의견은 코드를 받은 저자와 출판사만 남깁니다.</p>
       <div class="fb"><iframe src="https://review.dumokquoka.com/jo/" title="조재범 샘플 원고 플립북" allow="fullscreen; clipboard-write" allowfullscreen loading="lazy"></iframe></div>
-      <p style="margin:10px 0 0"><a class="btn" href="https://review.dumokquoka.com/jo/" target="_blank" rel="noopener" onclick="const f=this.closest('article').querySelector('iframe');if(f.requestFullscreen){event.preventDefault();f.requestFullscreen()}">크게 보기</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EC%A1%B0%EC%9E%AC%EB%B2%94_%EC%9D%B4%EB%A6%84%ED%91%9C%EC%99%80%EB%AA%85%ED%8C%A8.docx" download>원고 다운로드(docx, 13.6MB)</a></p>
+      <p class="fbbtns"><a class="btn" href="https://review.dumokquoka.com/jo/" target="_blank" rel="noopener" onclick="const f=this.closest('article').querySelector('iframe');if(f.requestFullscreen){event.preventDefault();f.requestFullscreen()}">크게 보기</a> <a class="btn" href="https://review.dumokquoka.com/files/%EC%B4%88%EB%93%B1%ED%8E%B8_%EC%83%98%ED%94%8C%EC%9B%90%EA%B3%A0_%EC%A1%B0%EC%9E%AC%EB%B2%94_%EC%9D%B4%EB%A6%84%ED%91%9C%EC%99%80%EB%AA%85%ED%8C%A8.docx" download>원고 다운로드(docx, 13.6MB)</a></p>
     </article>
     <article class="mn">
       <header><time>황도연</time><h3>패들렛 아케이드로 방학 안전 게임 만들기</h3></header>
