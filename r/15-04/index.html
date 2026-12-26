@@ -7,12 +7,55 @@ h1{font-size:26px;line-height:1.3;margin:10px 0 4px}h2{font-size:18px;margin:34p
 .id{display:inline-block;font:600 12px/1 ui-monospace,monospace;background:var(--ink);color:var(--paper);border-radius:6px;padding:4px 7px}
 .box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
 .box h3{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-pre{margin:0;white-space:pre-wrap;font:14px/1.7 inherit;background:var(--soft);border-radius:10px;padding:12px 14px}
-button{font:600 13px inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;flex:none}
+pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.7;background:var(--soft);border-radius:10px;padding:12px 14px}
+button{font-family:inherit;font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;flex:none}
 button.ok{background:var(--ink);color:var(--paper)}
 a.file{display:block;color:inherit;text-decoration:none}a.file:hover{border-color:var(--ink)}
 .empty{color:var(--sub)}ul.list{list-style:none;padding:0;margin:0}ul.list a{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;padding:12px 4px;border-bottom:1px solid var(--line)}
 footer{margin-top:48px;font-size:13px;color:var(--sub)}</style></head>
 <body><div class="wrap"><div class="top"><a href="../">← 자료실 전체</a></div><span class="id">15-04</span> <span class="top">겨울</span><h1>바이브코딩으로 업무 도구 만들기</h1>
-<p class="empty">자료를 준비하고 있어요. 곧 이 자리에 프롬프트와 활동지를 올립니다.</p>
+<h2>프롬프트</h2>
+<div class="box"><h3>생활기록부 문장 점검기<button data-c="p1">복사</button></h3><pre id="p1">초등교사가 생활기록부 문장을 나이스에 입력하기 전에 점검하는 한 쪽짜리 웹 도구를 만들어 줘.
+[사용하는 사람] 컴퓨터가 익숙하지 않은 교사. 설명서 없이 바로 쓸 수 있어야 해.
+[입력] 왼쪽의 큰 입력창에 문장을 붙여넣는다. 한 줄이 한 학생이다.
+[결과] 오른쪽에 줄마다 확인할 부분을 색으로 표시해 준다.
+1. 문장 끝이 ‘~함, ~임, ~음’이 아닌 곳
+2. 항상, 매우, 누구보다, 탁월한, 완벽한, 모든 면에서 같은 과장된 표현
+3. 대회, 수상, 상장, 자격증, 급수, 학원처럼 기재할 수 없는 내용일 수 있는 단어
+4. 다른 줄과 거의 같은 문장
+5. 줄마다 글자 수
+표시된 부분을 누르면 확인해야 하는 이유를 짧게 알려 줘. 맨 위에는 “확인할 곳 몇 군데”를 크게 보여 줘.
+[지켜야 할 조건]
+- 입력한 글을 어디에도 전송하거나 저장하지 않는다. 인터넷 연결이 끊겨도 작동해야 한다.
+- 파일 하나로 만든다. 외부 글꼴이나 그림을 불러오지 않는다.
+- 확인할 부분을 표시하기만 하고 문장을 고쳐 쓰지 않는다.
+- 2번과 3번의 단어 목록은 내가 화면에서 추가하고 삭제할 수 있게 한다.
+[예시 문장] 가상의 학생 여섯 명의 문장을 미리 넣어 둔다. 실제 이름은 쓰지 않는다.</pre></div>
+<div class="box"><h3>수정 요청 예시<button data-c="p2">복사</button></h3><pre id="p2">24줄을 입력하니 표시된 줄을 찾기가 어려워. “표시된 줄만 보기”를 켜고 끌 수 있게 해 줘. 색과 다른 기능은 바꾸지 마.</pre></div>
+<div class="box"><h3>바꿀 수업을 찾아 주는 시간표<button data-c="p3">복사</button></h3><pre id="p3">초등교사가 시간표가 바뀐 날 사용할 한 쪽짜리 웹 도구를 만들어 줘.
+[입력] 월요일부터 금요일까지, 1교시부터 6교시까지 과목 이름을 적는 표. 전담 수업은 칸마다 ‘전담’ 표시를 켤 수 있다.
+[결과] 요일과 교시를 고르면 같은 주에 바꿀 수 있는 담임 수업을 모두 찾아 보여 준다. 전담 수업은 후보에서 빼고 이유를 함께 알려 준다.
+[지켜야 할 조건]
+- 입력한 시간표는 파일로 저장하고 다시 불러올 수 있게 한다. 다른 곳으로 전송하지 않는다.
+- 자동으로 시간표를 바꾸지 말고 후보만 보여 준다.
+- 파일 하나로 만들고 인터넷 연결이 끊겨도 작동하게 한다.
+[예시] 가상의 5학년 시간표를 미리 넣어 둔다.</pre></div>
+<div class="box"><h3>현장체험학습 버스 자리표<button data-c="p4">복사</button></h3><pre id="p4">현장체험학습 버스 자리표를 만드는 한 쪽짜리 웹 도구를 만들어 줘.
+[입력] 버스 한 대의 좌석 줄 수, 학생 수, 앞자리에 앉아야 하는 학생 번호, 서로 떨어져 앉을 학생 번호.
+[결과] 앞문과 통로가 보이는 자리표에 학생 번호를 넣어 보여 준다. 번호를 끌어서 자리를 바꿀 수 있게 하고 인쇄 버튼을 둔다.
+[지켜야 할 조건]
+- 학생 이름을 입력하는 칸은 만들지 않는다. 번호만 사용한다.
+- 앞자리와 떨어져 앉을 학생 조건을 지키지 못하면 어느 번호가 문제인지 알려 준다.
+- 입력한 내용을 전송하거나 저장하지 않는다. 파일 하나로 만든다.
+[예시] 학생 24명, 11줄 버스로 미리 채워 둔다.</pre></div>
+<div class="box"><h3>모둠별 준비물 계산기<button data-c="p5">복사</button></h3><pre id="p5">수업 준비물을 모둠 수에 맞게 계산하는 한 쪽짜리 웹 도구를 만들어 줘.
+[입력] 반의 수, 모둠 수, 모둠원 수. 준비물마다 이름, 한 모둠이나 한 명에게 필요한 개수, 묶음 단위(예: 한 상자에 20개).
+[결과] 준비물별로 필요한 전체 개수와 사야 할 묶음 수, 남는 개수를 표로 보여 준다. 여분 비율을 0%, 5%, 10% 중에서 고르게 한다.
+[지켜야 할 조건]
+- 묶음 수는 올림해서 계산하고, 계산한 식을 함께 보여 준다.
+- 표를 복사하는 버튼과 인쇄 버튼을 둔다.
+- 파일 하나로 만들고 인터넷 연결이 끊겨도 작동하게 한다.
+[예시] 6학년 네 반, 여섯 모둠의 과학 실험 준비물 다섯 가지를 미리 넣어 둔다.</pre></div>
+<h2>활동지·자료</h2>
+<div class="box"><h3>생활기록부 문장 점검기 (다운로드한 뒤 웹 브라우저에서 열기)<span><a href="files/생활기록부_문장점검기.html" target="_blank" rel="noopener"><button>열기</button></a> <a href="files/생활기록부_문장점검기.html" download><button>다운로드</button></a></span></h3></div>
 <footer>『바쁜 교사를 위한 바로 쓰는 AI』 초등편 자료실. 프롬프트는 복사해서 우리 반에 맞게 고쳐 쓰세요. 자료 속 학생 이름과 기록은 모두 연습용으로 만든 가상 자료입니다.</footer></div><script>document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c).innerText;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='복사했어요';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1600)})</script></body></html>

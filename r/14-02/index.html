@@ -7,12 +7,45 @@ h1{font-size:26px;line-height:1.3;margin:10px 0 4px}h2{font-size:18px;margin:34p
 .id{display:inline-block;font:600 12px/1 ui-monospace,monospace;background:var(--ink);color:var(--paper);border-radius:6px;padding:4px 7px}
 .box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
 .box h3{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-pre{margin:0;white-space:pre-wrap;font:14px/1.7 inherit;background:var(--soft);border-radius:10px;padding:12px 14px}
-button{font:600 13px inherit;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;flex:none}
+pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.7;background:var(--soft);border-radius:10px;padding:12px 14px}
+button{font-family:inherit;font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;flex:none}
 button.ok{background:var(--ink);color:var(--paper)}
 a.file{display:block;color:inherit;text-decoration:none}a.file:hover{border-color:var(--ink)}
 .empty{color:var(--sub)}ul.list{list-style:none;padding:0;margin:0}ul.list a{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;padding:12px 4px;border-bottom:1px solid var(--line)}
 footer{margin-top:48px;font-size:13px;color:var(--sub)}</style></head>
 <body><div class="wrap"><div class="top"><a href="../">← 자료실 전체</a></div><span class="id">14-02</span> <span class="top">겨울</span><h1>수학 · 캔바 코드로 복습 게임 만들기</h1>
-<p class="empty">자료를 준비하고 있어요. 곧 이 자리에 프롬프트와 활동지를 올립니다.</p>
+<h2>프롬프트</h2>
+<div class="box"><h3>2학년 눈사람 짝 찾기<button data-c="p1">복사</button></h3><pre id="p1">초등 2학년이 태블릿으로 하는 곱셈구구 카드 게임을 만들어 줘.
+이름: 눈사람 짝 찾기
+연습할 내용: 2단부터 9단까지. 시작 화면에서 연습할 단을 여러 개 고를 수 있게.
+규칙: 눈송이 무늬 카드 12장을 가로 4장, 세로 3장으로 놓는다. 6장에는 곱셈식, 6장에는 그 곱이 적혀 있다. 두 장을 뒤집어 식과 곱이 맞으면 짝이 되고 눈사람이 한 부분씩 완성된다.
+틀렸을 때: 바로 덮지 말고 두 장을 2초 동안 보여 준다. 화면 아래에 힌트를 띄운다. 예: 7×8은 7×7보다 7이 커요.
+끝날 때: 눈사람이 완성되고, 이번 판에서 틀린 식을 모아 “다시 볼 식”으로 보여 준다. [한 판 더] 버튼을 둔다.
+두 사람이 번갈아 할 수 있게 “혼자”와 “둘이서” 중에서 고르게 한다.
+주의할 점: 한 판에 곱이 같은 식을 두 개 넣지 않는다. 예를 들어 2×6과 3×4가 함께 나오면 안 된다. 이름을 입력하는 칸, 순위표, 제한 시간은 넣지 않는다. 소리는 꺼진 상태로 시작한다. 글자는 태블릿에서 멀리서도 보이게 크게 한다.</pre></div>
+<div class="box"><h3>수정 요청 예시<button data-c="p2">복사</button></h3><pre id="p2">카드가 너무 빨리 덮여서 힌트를 읽을 시간이 부족해. 틀렸을 때 보여 주는 시간을 4초로 늘려 줘. 규칙과 그림은 바꾸지 마.</pre></div>
+<div class="box"><h3>1학년 10이 되는 두 수<button data-c="p3">복사</button></h3><pre id="p3">초등 1학년이 태블릿으로 하는 10 만들기 카드 게임을 만들어 줘.
+이름: 눈사람 짝 찾기
+연습할 내용: 더해서 10이 되는 두 수.
+규칙: 눈송이 무늬 카드 12장을 가로 4장, 세로 3장으로 놓는다. 카드에는 0부터 10까지의 수가 적혀 있다. 두 장을 뒤집어 더한 값이 10이면 짝이 되고 눈사람이 한 부분씩 완성된다.
+넣을 짝은 이 여섯 개만 쓴다: 0과 10, 1과 9, 2와 8, 3과 7, 4와 6, 5와 5.
+틀렸을 때: 바로 덮지 말고 두 장을 4초 동안 보여 준다. 먼저 뒤집은 수만큼 손가락을 편 그림을 띄우고 “접힌 손가락을 세어 봐요.”라고 알려 준다.
+끝날 때: 눈사람이 완성되고, 이번 판에서 틀린 짝을 모아 “다시 볼 짝”으로 보여 준다. [한 판 더] 버튼을 둔다.
+두 사람이 번갈아 할 수 있게 “혼자”와 “둘이서” 중에서 고르게 한다.
+주의할 점: 이름을 입력하는 칸, 순위표, 제한 시간은 넣지 않는다. 소리는 꺼진 상태로 시작한다. 글자는 태블릿에서 멀리서도 보이게 크게 한다.</pre></div>
+<div class="box"><h3>3~4학년 분수와 그림<button data-c="p4">복사</button></h3><pre id="p4">초등 3~4학년이 태블릿으로 하는 분수 카드 게임을 만들어 줘.
+이름: 분수 짝 찾기
+연습할 내용: 전체를 똑같이 나눈 그림과 분수 연결하기.
+규칙: 카드 12장을 가로 4장, 세로 3장으로 놓는다. 6장에는 분수, 6장에는 색칠한 막대 그림이 있다. 분수와 그림이 맞으면 짝이 된다.
+넣을 분수는 이 여섯 개만 쓴다: 1/2, 1/3, 2/3, 1/4, 3/4, 2/5. 막대 그림은 분모만큼 똑같은 크기로 나누고 분자만큼 색칠한다.
+틀렸을 때: 두 장을 4초 동안 보여 주고 “전체를 몇 칸으로 나누었는지 먼저 봐요.”라고 알려 준다.
+끝날 때: 이번 판에서 틀린 분수를 모아 “다시 볼 분수”로 보여 준다. [한 판 더] 버튼을 둔다.
+주의할 점: 이름을 입력하는 칸, 순위표, 제한 시간은 넣지 않는다. 소리는 꺼진 상태로 시작한다.</pre></div>
+<div class="box"><h3>5~6학년 모둠이 쓴 예시: 분수와 백분율<button data-c="p5">복사</button></h3><pre id="p5">6학년이 만드는 복습 게임이야. 비율을 분수와 백분율로 바꾸는 짝 찾기 게임을 만들어 줘.
+우리 모둠이 정한 짝은 이 여섯 개만 써: 1/2과 50%, 1/4과 25%, 3/4과 75%, 1/5과 20%, 2/5와 40%, 1/10과 10%.
+틀리면 “분모를 100으로 바꾸면 분자는 얼마일까?”라고 물어봐 줘.
+문제와 답은 마음대로 바꾸거나 추가하지 마.</pre></div>
+<h2>활동지·자료</h2>
+<div class="box"><h3>눈사람 짝 찾기 (웹 브라우저에서 여는 게임)<span><a href="files/눈사람_짝_찾기.html" target="_blank" rel="noopener"><button>열기</button></a> <a href="files/눈사람_짝_찾기.html" download><button>다운로드</button></a></span></h3></div>
+<a class="box file" href="files/캔바코드_게임_설계서.pdf" download>⬇ 고학년 모둠용 게임 설계서</a>
 <footer>『바쁜 교사를 위한 바로 쓰는 AI』 초등편 자료실. 프롬프트는 복사해서 우리 반에 맞게 고쳐 쓰세요. 자료 속 학생 이름과 기록은 모두 연습용으로 만든 가상 자료입니다.</footer></div><script>document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c).innerText;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='복사했어요';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok')},1600)})</script></body></html>

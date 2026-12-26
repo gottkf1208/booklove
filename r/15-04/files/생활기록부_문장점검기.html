@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>생활기록부 문장 점검기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 Pretendard,"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;color:#1c2333;background:#fff;word-break:keep-all}
+main{max-width:1240px;margin:0 auto;padding:28px 28px 40px}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:2px solid #1f3460;padding-bottom:14px}
+h1{font-size:27px;margin:0;color:#1f3460}#sum{font-size:20px;font-weight:700;color:#c4142d;margin-left:auto}#sum.ok{color:#1f3460}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}@media(max-width:860px){.g{grid-template-columns:1fr}}
+h2{font-size:17px;margin:0 0 8px;color:#1f3460}
+textarea{width:100%;font:inherit;border:1px solid #b9c2d3;border-radius:8px;padding:12px;resize:vertical}#src{height:430px}
+.w{height:58px;font-size:15px}label{display:block;font-size:15px;margin:12px 0 4px;color:#4a556b}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid #dde2eb}li{padding:11px 4px 12px;border-bottom:1px solid #dde2eb}
+.m{font-size:14px;color:#5b667c;display:flex;gap:10px}.m b{color:#1f3460}
+button.k{font:inherit;border:0;padding:0 3px;border-radius:4px;cursor:pointer;color:inherit}
+.end{background:#d5e0fb}.over{background:#ffe0b8}.ban{background:#ffc9cf}.dup{background:#cfe9dc}
+.why{margin:7px 0 0;font-size:15px;color:#1f3460;font-weight:600}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:0 0 10px;color:#4a556b}.only{margin:0 0 10px;color:#1c2333}.only input{width:18px;height:18px;vertical-align:-3px;accent-color:#1f3460}.key span{padding:0 7px;border-radius:4px}
+footer{margin-top:18px;font-size:14px;color:#5b667c}
+</style></head><body><main>
+<header><h1>생활기록부 문장 점검기</h1><div id="sum" aria-live="polite"></div></header>
+<div class="g"><section><h2>문장 붙여넣기 (한 줄이 한 학생)</h2>
+<textarea id="src" spellcheck="false" aria-label="점검할 문장"></textarea>
+<label for="over">과장된 표현</label><textarea class="w" id="over"></textarea>
+<label for="ban">기재에 주의할 단어</label><textarea class="w" id="ban"></textarea></section>
+<section><h2>확인할 곳</h2><div class="key"><span class="end">문장 끝</span><span class="over">과장된 표현</span><span class="ban">기재에 주의할 단어</span><span class="dup">비슷한 문장</span></div><label class="only"><input type="checkbox" id="only"> 표시된 줄만 보기</label><ol id="out"></ol></section></div>
+<footer>입력한 글은 외부로 전송되거나 저장되지 않으며, 창을 닫으면 사라집니다. 확인할 부분을 표시하기만 하고 문장을 고치지는 않습니다. 처음에 나오는 예시 문장은 모두 가상입니다.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+$("over").value="항상, 매우, 누구보다, 탁월한, 완벽한, 완벽하게, 모든 면에서, 최고의";
+$("ban").value="대회, 수상, 상장, 자격증, 인증시험, 급수, 학원, 토익, 영재원";
+$("src").value=`학기 초에는 발표를 어려워했으나 6월부터 한 문장씩 말하기 시작함. 2학기에는 모둠 기록을 스스로 맡음.
+항상 밝고 누구보다 성실하며 모든 면에서 탁월한 모습을 보임.
+친구의 의견을 끝까지 듣고 자신의 생각을 덧붙여 말함. 모둠 활동에 적극적으로 참여함.
+친구의 의견을 끝까지 듣고 자신의 생각을 덧붙여 말함. 모둠 활동에 적극적으로 참여하였음.
+교내 과학 대회에서 수상하였으며 한자 급수 시험을 준비하고 있음.
+화분에 물 주는 일을 1년 동안 맡아 방학 전날까지 실천했습니다. 시든 잎을 발견하면 이유를 찾아봄.`;
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const words=id=>$(id).value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+const sents=l=>l.match(/[^.!?]+[.!?]*/g)?.map(s=>s.trim()).filter(Boolean)||[];
+const pure=s=>s.replace(/[^가-힣a-z0-9]/gi,"");
+const pairs=s=>{const p=pure(s),r=new Set();for(let i=0;i<p.length-1;i++)r.add(p.slice(i,i+2));return r};
+const like=(a,b)=>{const A=pairs(a),B=pairs(b);let n=0;A.forEach(x=>B.has(x)&&n++);return A.size+B.size?2*n/(A.size+B.size):0};
+// '~함, ~임, ~음'처럼 받침이 ㅁ으로 끝나면 통과
+const endOK=s=>{const c=pure(s).slice(-1).charCodeAt(0)-0xAC00;return c>=0&&c<11172&&c%28===16};
+function run(){
+ const lines=$("src").value.split("\n").map(x=>x.trim()).filter(Boolean),O=words("over"),B=words("ban");let total=0;
+ const all=[];lines.forEach((l,i)=>sents(l).forEach(s=>all.push([i,s])));
+ $("out").innerHTML=lines.map((l,i)=>{let hits=0;
+  const h=sents(l).map(s=>{
+   const twin=all.find(([j,t])=>j!==i&&pure(s).length>8&&like(s,t)>=.8);
+   const marks=[];for(const [L,c] of[[B,"ban"],[O,"over"]])for(const w of L){let k=-1;while((k=s.indexOf(w,k+1))>=0)if(!marks.some(m=>k<m[1]&&k+w.length>m[0]))marks.push([k,k+w.length,c,c==="ban"?`‘${w}’: 기재할 수 없는 내용인지 기재요령에서 확인하세요.`:`‘${w}’: 실제로 관찰한 내용으로 바꿀 수 있는지 확인하세요.`])}
+   if(!endOK(s)){const b=s.replace(/[.!?]+$/,"").length;const a=Math.max(0,b-3);if(!marks.some(m=>a<m[1]&&b>m[0]))marks.push([a,b,"end","문장 끝이 ‘~함, ~임, ~음’이 아닙니다."])}
+   hits+=marks.length+(twin?1:0);marks.sort((x,y)=>x[0]-y[0]);
+   let o="",p=0;for(const m of marks){o+=esc(s.slice(p,m[0]))+`<button class="k ${m[2]}" data-w="${esc(m[3])}">${esc(s.slice(m[0],m[1]))}</button>`;p=m[1]}o+=esc(s.slice(p));
+   return o+(twin?` <button class="k dup" data-w="${twin[0]+1}번째 줄과 거의 같습니다. 이 학생에게서 관찰한 내용을 넣어 보세요.">비슷한 문장</button>`:"")}).join(" ");
+  total+=hits;return hits||!$("only").checked?`<li><div class="m"><b>${i+1}번째 줄</b><span>${l.length}자</span><span>${hits?hits+"군데":"확인할 곳 없음"}</span></div><div>${h}</div><p class="why" hidden></p></li>`:""}).join("");
+ $("sum").textContent=total?`확인할 곳 ${total}군데`:"확인할 곳이 없습니다";$("sum").className=total?"":"ok"}
+document.addEventListener("input",run);
+$("out").addEventListener("click",e=>{const b=e.target.closest("button.k");if(!b)return;const w=b.closest("li").querySelector(".why");w.textContent=b.dataset.w;w.hidden=false});
+$("only").addEventListener("change",run);run();if(location.hash==="#f1"){$("only").checked=true;run()}if(location.hash==="#demo")document.querySelectorAll("li")[1].querySelector("button.k").click();
+</script></body></html>
